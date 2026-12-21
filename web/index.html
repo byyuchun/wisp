@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111827" />
+    <title>Wisp · Lisp, with a lantern</title>
+    <meta name="description" content="A tiny Lisp playground with proper tail calls, macros, closures, and a step-through runtime trace." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="."><span class="brand-mark">✦</span><span>Wisp</span></a>
+      <nav><a href="https://github.com/byyuchun/wisp" target="_blank" rel="noreferrer">GitHub ↗</a><a href="#guide">Guide</a></nav>
+    </header>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">A tiny Lisp for curious minds</p>
+          <h1>See your code<br /><em>think.</em></h1>
+          <p class="lede">Wisp is a small Lisp compiled to WebAssembly. Write a closure, define a macro, then walk through every expression with the environment and call stack in view.</p>
+          <div class="hero-actions"><button id="hero-run" class="button primary">Run the example <span>⌘↵</span></button><a class="text-link" href="https://github.com/byyuchun/wisp#readme" target="_blank" rel="noreferrer">Read the story →</a></div>
+        </div>
+        <div class="orbital" aria-hidden="true"><div class="orb"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="spark spark-a">+</span><span class="spark spark-b">λ</span><span class="spark spark-c">()</span></div>
+      </section>
+
+      <section class="workbench" aria-label="Wisp playground">
+        <div class="panel editor-panel">
+          <div class="panel-head"><div><span class="dot violet"></span><span class="panel-title">playground.wisp</span></div><span class="hint">Ctrl / ⌘ + Enter to run</span></div>
+          <div class="editor-wrap"><div id="line-numbers" class="line-numbers" aria-hidden="true"></div><textarea id="source" spellcheck="false" aria-label="Wisp source"></textarea></div>
+          <div class="editor-foot"><button id="run" class="button primary">Run <span>⌘↵</span></button><button id="reset" class="button ghost">Reset</button><span id="status" class="status">Ready</span></div>
+        </div>
+        <div class="panel output-panel">
+          <div class="panel-head"><div><span class="dot mint"></span><span class="panel-title">live output</span></div><span id="step-count" class="hint">0 steps</span></div>
+          <div id="result" class="result empty">Run the program to light up the trace.</div>
+          <div class="trace-head"><span>STEP THROUGH</span><div class="trace-controls"><button id="prev" class="icon-button" title="Previous step">←</button><span id="trace-position">0 / 0</span><button id="next" class="icon-button" title="Next step">→</button></div></div>
+          <div id="trace-card" class="trace-card empty"><div class="trace-expression">No trace yet</div><div class="trace-meta">The current expression, bindings, and call stack appear here.</div></div>
+          <div class="inspector-grid"><div><div class="inspector-label">ENVIRONMENT</div><div id="environment" class="inspector-list"><span class="muted">—</span></div></div><div><div class="inspector-label">CALL STACK</div><div id="call-stack" class="inspector-list"><span class="muted">—</span></div></div></div>
+        </div>
+      </section>
+
+      <section id="guide" class="guide"><div class="guide-intro"><p class="eyebrow">Small surface, deep roots</p><h2>Everything you need to<br />make a language sing.</h2></div><div class="feature-grid"><article><span class="feature-icon">↻</span><h3>Tail calls, no drama</h3><p>Recursive loops stay iterative under the hood, so a factorial of 30,000 is just another expression.</p></article><article><span class="feature-icon">⌘</span><h3>Macros as functions</h3><p>Build syntax with ordinary Wisp values. The <code>when</code> macro in the editor is a real example.</p></article><article><span class="feature-icon">◌</span><h3>Runtime, revealed</h3><p>Every step records its source span, visible bindings, and call stack. Pause, scrub, understand.</p></article></div></section>
+    </main>
+    <footer><span>Wisp · MIT licensed</span><span>Made for the moment when an idea becomes a language.</span></footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
