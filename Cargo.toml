@@ -1,0 +1,22 @@
+[package]
+name = "wisp"
+version = "0.1.0"
+edition = "2024"
+description = "A tiny Lisp with proper tail calls and a step-through WebAssembly playground"
+license = "MIT"
+repository = "https://github.com/byyuchun/wisp"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "wisp"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen = "0.2"
+
+[dev-dependencies]
+pretty_assertions = "1"
