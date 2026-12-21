@@ -149,18 +149,18 @@ impl Interpreter {
                 },
                 ExprKind::List(items) if items.is_empty() => break Ok(Value::Bool(false)),
                 ExprKind::List(items) => {
-                    if let ExprKind::Symbol(name) = &items[0].kind {
-                        if let Some(Value::Macro(macro_closure)) = env.get(name) {
-                            match self.expand_macro(&macro_closure, &items[1..], &env) {
-                                Ok(mut expansion) => {
-                                    if matches!(expansion.kind, ExprKind::List(_)) {
-                                        expansion.span = current.span;
-                                    }
-                                    current = expansion;
-                                    continue;
+                    if let ExprKind::Symbol(name) = &items[0].kind
+                        && let Some(Value::Macro(macro_closure)) = env.get(name)
+                    {
+                        match self.expand_macro(&macro_closure, &items[1..], &env) {
+                            Ok(mut expansion) => {
+                                if matches!(expansion.kind, ExprKind::List(_)) {
+                                    expansion.span = current.span;
                                 }
-                                Err(error) => break Err(error.at(current.span)),
+                                current = expansion;
+                                continue;
                             }
+                            Err(error) => break Err(error.at(current.span)),
                         }
                     }
 
