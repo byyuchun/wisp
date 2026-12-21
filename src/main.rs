@@ -19,15 +19,17 @@ fn main() {
             ":quit" | ":q" => break,
             ":help" => println!("Enter Wisp expressions. Commands: :help, :quit"),
             "" => {}
-            source => match interpreter.eval_source(source) {
-                Ok(value) => {
-                    for line in interpreter.run(source).output {
-                        println!("{line}");
-                    }
+            source => {
+                let result = interpreter.run(source);
+                for line in result.output {
+                    println!("{line}");
+                }
+                if let Some(error) = result.error {
+                    eprintln!("error: {error}");
+                } else if let Some(value) = result.value {
                     println!("{value}");
                 }
-                Err(error) => eprintln!("error: {error}"),
-            },
+            }
         }
     }
 }
